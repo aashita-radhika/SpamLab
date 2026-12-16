@@ -1,0 +1,24 @@
+
+# Data manipulation
+pandas
+numpy
+
+# Machine Learning
+scikit-learn
+imbalanced-learn
+
+# Model serialization
+joblib
+
+# Backend API
+fastapi
+uvicorn[standard]
+pydantic
+
+# Data visualization
+matplotlib
+seaborn
+
+# Jupyter Notebook
+notebook
+ipykernel
