@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#18251f">
+  <title>SpamLab | Email analysis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="SpamLab home">
+      <span class="brand-mark" aria-hidden="true"><i data-lucide="scan-text"></i></span>
+      <span>spam<span class="brand-light">lab</span></span>
+    </a>
+    <div class="topbar-right">
+      <span class="dataset-note">EMAIL CLASSIFIER <span class="dot"></span> 4 MODELS</span>
+      <span class="health-pill" id="healthStatus"><span class="health-dot"></span><span>Checking models</span></span>
+    </div>
+  </header>
+
+  <main>
+    <section class="workspace-heading">
+      <div>
+        <p class="eyebrow">ANALYSIS WORKSPACE <span> / </span> INBOX CHECK</p>
+        <h1>Is this email <span>spam?</span></h1>
+        <p class="subhead">Run one message through four trained classifiers. Compare their calls, then inspect the words that influenced each one.</p>
+      </div>
+      <div class="stamp" aria-label="Four independent model results">
+        <span class="stamp-number">04</span>
+        <span class="stamp-label">INDEPENDENT<br>MODEL PASSES</span>
+      </div>
+    </section>
+
+    <section class="analysis-layout" aria-label="Email analysis">
+      <form class="composer" id="analysisForm">
+        <div class="section-topline">
+          <label for="emailText">EMAIL CONTENT</label>
+          <span class="input-hint">Paste message text</span>
+        </div>
+        <textarea id="emailText" name="email" maxlength="20000" placeholder="Paste the email you want to check..." required></textarea>
+        <div class="composer-footer">
+          <span class="char-count" id="charCount">0 / 20,000</span>
+          <button class="analyze-button" type="submit" id="analyzeButton">
+            <span>Analyze email</span><i data-lucide="arrow-up-right" aria-hidden="true"></i>
+          </button>
+        </div>
+        <p class="form-error" id="formError" role="alert" hidden></p>
+      </form>
+
+      <aside class="verdict-panel" id="verdictPanel" aria-live="polite">
+        <div class="verdict-label"><span class="pulse-mark"></span> FOUR-MODEL VERDICT</div>
+        <div class="verdict-empty" id="verdictEmpty">
+          <span class="empty-icon"><i data-lucide="mail-search" aria-hidden="true"></i></span>
+          <h2>Waiting for a message</h2>
+          <p>Paste an email to see the vote and model-by-model reasoning.</p>
+        </div>
+        <div class="verdict-content" id="verdictContent" hidden>
+          <p class="verdict-word" id="verdictWord">—</p>
+          <p class="verdict-caption" id="verdictCaption"></p>
+          <p class="risk-callout" id="riskCallout" hidden></p>
+          <div class="vote-track" aria-hidden="true"><span id="spamVoteBar"></span></div>
+          <div class="vote-legend"><span id="spamVoteLabel">Spam 0</span><span id="hamVoteLabel">Ham 0</span></div>
+        </div>
+        <div class="verdict-foot"><i data-lucide="shield-check" aria-hidden="true"></i><span>Four model opinions, one review surface</span></div>
+      </aside>
+    </section>
+
+    <section class="results-section" id="resultsSection">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">LIVE CLASSIFICATION</p>
+          <h2>Model decisions</h2>
+        </div>
+        <span class="section-count" id="resultCount">NO RUN YET</span>
+      </div>
+      <div class="model-grid" id="modelResults">
+        <div class="model-placeholder">Individual model results will appear here after analysis.</div>
+      </div>
+      <p class="explanation-note" id="explanationNote">Word hints will show which terms moved each model's spam score when omitted. They are directional signals, not proof of intent.</p>
+    </section>
+
+    <section class="comparison-section">
+      <div class="section-heading comparison-heading">
+        <div>
+          <p class="eyebrow">HELD-OUT TEST SET</p>
+          <h2>Model scorecard</h2>
+        </div>
+        <span class="section-count">SAME TEST DATA</span>
+      </div>
+      <p class="comparison-intro">Historical evaluation metrics from the same preprocessing and test split. Higher is better for each measure.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>MODEL</th><th>ACCURACY</th><th>PRECISION</th><th>RECALL</th><th>F1 SCORE</th><th>ROC-AUC</th></tr></thead>
+          <tbody id="metricsBody"><tr><td class="loading-cell" colspan="6">Loading saved evaluation results...</td></tr></tbody>
+        </table>
+      </div>
+      <p class="metric-key"><span class="best-mark"></span> Best recorded value in that metric</p>
+    </section>
+
+    <footer class="page-footer"><span>SPAMLAB <span class="footer-dot">·</span> LOCAL MODEL INFERENCE</span><span>Messages are analyzed by this project’s saved models.</span></footer>
+  </main>
+</body>
+</html>
